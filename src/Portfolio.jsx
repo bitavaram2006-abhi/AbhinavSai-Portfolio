@@ -56,7 +56,7 @@ function SocialButtons() {
 }
 const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 const STATS = [
-  { to: 9.02, dec: 2, label: "B.Tech CGPA (out of 10)" },
+  { to: 9.04, dec: 2, label: "B.Tech CGPA (out of 10)" },
   { to: 5, label: "Grade-O AICTE internships" },
   { to: 100, suffix: "%", label: "C++ Genius Grade" },
   { to: 30, suffix: "+", label: "Verifiable certifications" },
