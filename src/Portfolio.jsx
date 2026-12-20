@@ -110,6 +110,12 @@ const PROJECTS = [
   desc: "A web tool I built after struggling to track my own attendance. It calculates the current percentage and predicts how many classes I can still miss while staying above the required limit.",
   stack: ["HTML", "Web app"],
   points: ["Built to solve a problem I faced as a student", "Calculates attendance percentage", "Predicts how many days can still be missed"] },
+  { t: "TrackWise", sub: "Shipment Tracking & Delay Management", event: "Group Project", color: "#F08A5D",
+  live: "https://trackwise-718cc.web.app/",
+  repo: "https://github.com/bitavaram2006-abhi/trackwise",
+  desc: "A web app for tracking shipments and managing delays, deployed live on Firebase with the full source code on GitHub.",
+  stack: ["Firebase", "Web app", "Vitest", "Leaflet", "Tailwind CSS v4", "Recharts"],
+  points: ["Shipment tracking", "Delay management", "Deployed live on Firebase", "Source code on GitHub"] },
   { t: "Hospitality Sentiment Repair Agent", sub: "Prototype by Team ClearVision", team: "ClearVision",
   event: "HackWithAI, 24-hour offline hackathon at KLH University", color: "#F08A5D",
   logo: "/projects/clearvision/logo.png",
@@ -523,7 +529,7 @@ function DocViewer({ doc, onClose }) {
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", k); };
   }, []);
   const isPdf = cur.file.toLowerCase().split("#")[0].endsWith(".pdf");
-  return (
+  return createPortal(
     <motion.div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
       <motion.div role="dialog" aria-modal="true" aria-label={doc.label} onClick={(e) => e.stopPropagation()}
@@ -553,7 +559,8 @@ function DocViewer({ doc, onClose }) {
             : <img key={cur.file} src={cur.file} alt={cur.label || doc.label} className="mx-auto max-h-full max-w-full object-contain" />}
         </div>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body
   );
 }
 
@@ -668,11 +675,21 @@ function ProjectDetails({ p, onClose }) {
         ))}
       </ul>
 
-      {p.live && (
-        <a href={p.live} target="_blank" rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-red-600 text-black! px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-500">
-          Open live app <ExternalLink size={15} />
-        </a>
+      {(p.live || p.repo) && (
+        <div className="mt-6 flex flex-wrap gap-2">
+          {p.live && (
+            <a href={p.live} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-5 py-2.5 text-sm font-semibold text-black! hover:bg-red-500">
+            Open live app <ExternalLink size={15} />
+            </a>
+          )}
+          {p.repo && (
+            <a href={p.repo} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-5 py-2.5 text-sm text-zinc-200 hover:border-red-500/60 hover:text-red-400">
+            View code on GitHub <ExternalLink size={15} />
+            </a>
+          )}
+        </div>
       )}
 
       {p.images?.map((img) => (
