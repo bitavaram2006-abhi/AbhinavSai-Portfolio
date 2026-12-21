@@ -118,6 +118,7 @@ const PROJECTS = [
   stack: ["Firebase", "Web app", "Vitest", "Leaflet", "Tailwind CSS v4", "Recharts"],
   points: ["Shipment tracking", "Delay management", "Deployed live on Firebase", "Source code on GitHub"] },
   { t: "ASCII Verse", sub: "Image & Video to ASCII Converter", event: "Personal Project", color: "#00FF9C",
+  logo: "/projects/ascii-verse/invert_ascii_logo.svg",
   live: "https://ascii-verse.web.app/",
   repo: "https://github.com/bitavaram2006-abhi/ascii-verse",
   desc: "A responsive web app that turns images and videos into ASCII art, with drag-and-drop upload, Firebase login, and a live viewer in a new tab. Deployed on Firebase Hosting with automatic GitHub deploys.",
