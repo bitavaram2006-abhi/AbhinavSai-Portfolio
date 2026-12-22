@@ -153,6 +153,7 @@ const CERTS = [
   { t: "EF SET C1 Advanced English", d: "Score 68/100", icon: Languages, file: "/certs/ef-set-c1.pdf" },
   { t: "MoE Innovation Ambassador", d: "Foundation, Reskilling & Advanced", icon: Sparkles, file: "/certs/job-ready.pdf" },
   { t: "NASSCOM", d: "Digital Edge 101 Gold", icon: Sparkles, file: "/certs/digital_edge.pdf" },
+  { t: "ZScalar Cloud Security", d: "Cloud Security Certification", icon: ShieldCheck, file: "/certs/Zscalar_Cyber.pdf" },
 ];
 
 /* ----------------------------- HELPERS ----------------------------- */
