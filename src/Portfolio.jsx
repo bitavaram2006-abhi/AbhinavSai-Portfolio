@@ -76,7 +76,7 @@ const SKILLS = [
   ...s("cloud", [["AWS Cloud Foundations", "AWS Academy"], ["ZScalar Cloud Security", "ZScalar"], ["AWS Machine Learning Foundations", "AWS Academy"], ["MongoDB Administration", "TechA, Infosys Certified"], ["MySQL"], ["SQLite"]]),
   ...s("tools", [["Git"], ["GitHub"], ["Microsoft Power BI"], ["Unity Engine"], ["Figma"], ["Visual Studio Code"]],),
 ];
-const CAT_COLOR = { mobile: "#E8743B", web: "#F08A5D", cloud: "#D9622B", tools: "#A1A1AA" };
+const CAT_COLOR = { mobile: "#0891B2", web: "#0EA5A5", cloud: "#0B87A8", tools: "#A1A1AA" };
 
 const EXP = [
   { role: "Python Full Stack Development Intern", org: "AICTE – EduSkills", when: "Aug–Oct 2026 & Jan–Mar 2026", badge: "Grade-O",
@@ -105,7 +105,7 @@ const PROJECTS = [
     desc: "An automated health tracking application with dosage schedule storage and notification triggers.",
     stack: ["Scheduling", "Notifications", "Health tracking", "Prototype"],
     points: ["Stores dosage schedules per medicine", "Notification triggers remind users at dose time", "Built for Cyberthon 2K26 at CBIT"] },
-  { t: "Attendance Calculator & Predictor", sub: "Personal project", event: "Personal project", color: "#D9622B",
+  { t: "Attendance Calculator & Predictor", sub: "Personal project", event: "Personal project", color: "#0B87A8",
   live: "/projects/attendance/attendance.html",
   desc: "A web tool I built after struggling to track my own attendance. It calculates the current percentage and predicts how many classes I can still miss while staying above the required limit.",
   stack: ["HTML", "Web app"],
@@ -285,7 +285,7 @@ function BackToTop() {
           initial={{ opacity: 0, y: 20, scale: 0.8 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20, scale: 0.8 }}
           whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.92 }}
           className="fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-red-600 text-black!"
-          style={{ boxShadow: "0 0 24px rgba(232,116,59,.5)" }}>
+          style={{ boxShadow: "0 0 24px rgba(8,145,178,.5)" }}>
           <ArrowUp size={20} />
         </motion.button>
       )}
@@ -397,17 +397,19 @@ function AsciiField() {
   const ptr = useRef({ cx: 0, cy: 0, hover: false });
 
   useEffect(() => {
-    const move = (e) => { ptr.current.cx = e.clientX; ptr.current.cy = e.clientY; ptr.current.hover = true; };
-    const off = () => { ptr.current.hover = false; };
-    const up = (e) => { if (e.pointerType === "touch") off(); };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up);
-    document.documentElement.addEventListener("mouseleave", off);
-    return () => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", up);
-      document.documentElement.removeEventListener("mouseleave", off);
-    };
+  // only devices with a real mouse get the bulge (phones and tablets don't)
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const move = (e) => {
+    if (e.pointerType !== "mouse") return;
+    ptr.current.cx = e.clientX; ptr.current.cy = e.clientY; ptr.current.hover = true;
+  };
+  const off = () => { ptr.current.hover = false; };
+  window.addEventListener("pointermove", move);
+  document.documentElement.addEventListener("mouseleave", off);
+  return () => {
+    window.removeEventListener("pointermove", move);
+    document.documentElement.removeEventListener("mouseleave", off);
+  };
   }, []);
 
   useEffect(() => {
@@ -445,7 +447,7 @@ function AsciiField() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = light ? "#1f1611" : "#ffffff";
-      ctx.shadowColor = light ? "rgba(232,116,59,.9)" : "rgba(255,255,255,.95)";
+      ctx.shadowColor = light ? "rgba(8,145,178,.9)" : "rgba(255,255,255,.95)";
       ctx.shadowBlur = 0;
       ctx.font = `${cell * 0.62}px ui-monospace, Menlo, Consolas, monospace`;
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -533,7 +535,7 @@ function Hero() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Magnetic>
-              <motion.button whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(232,116,59,.55)" }} whileTap={{ scale: 0.97 }} onClick={() => go("projects")}
+              <motion.button whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(8,145,178,.55)" }} whileTap={{ scale: 0.97 }} onClick={() => go("projects")}
               className="flex items-center gap-2 rounded-xl bg-red-600 text-black! px-6 py-3 font-semibold text-white">
               View projects <ArrowRight size={18} />
               </motion.button>
@@ -571,7 +573,7 @@ function Avatar() {
   return (
     <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4, duration: 0.7 }} className="relative mx-auto shrink-0 lg:mx-0">
       <motion.div animate={reduce ? {} : { y: [0, -10, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }} className="relative h-56 w-56 sm:h-72 sm:w-72">
-        <div aria-hidden className="absolute -inset-6 rounded-full" style={{ background: "radial-gradient(circle, rgba(232,116,59,.45), transparent 70%)" }} />
+        <div aria-hidden className="absolute -inset-6 rounded-full" style={{ background: "radial-gradient(circle, rgba(8,145,178,.45), transparent 70%)" }} />
         <motion.div aria-hidden className="absolute -inset-1 rounded-full" style={{ background: "conic-gradient(from 0deg, #ffffff, #000000, #ffffff, #000000, #ffffff)" }}
           animate={reduce ? {} : { rotate: 360 }} transition={{ duration: 10, repeat: Infinity, ease: "linear" }} />
         <img src={PROFILE_IMG || PLACEHOLDER} alt="B. Abhinav Sai" className="relative h-full w-full rounded-full border-4 object-cover" style={{ borderColor: "var(--bg)" }} />
@@ -583,9 +585,9 @@ function Avatar() {
 /* ----------------------------- ABOUT ----------------------------- */
 function About() {
   const items = [
-    { icon: GraduationCap, t: "B.Tech Computer Science & Engineering", d: "MLRITM, third year, expected 2028", c: "#E8743B" },
-    { icon: Languages, t: "C1 Advanced English", d: "EF SET, score 68/100", c: "#D9622B" },
-    { icon: Briefcase, t: "113 hours of employability skills", d: "JobReady, Wadhwani Foundation", c: "#F08A5D" },
+    { icon: GraduationCap, t: "B.Tech Computer Science & Engineering", d: "MLRITM, third year, expected 2028", c: "#0891B2" },
+    { icon: Languages, t: "C1 Advanced English", d: "EF SET, score 68/100", c: "#0B87A8" },
+    { icon: Briefcase, t: "113 hours of employability skills", d: "JobReady, Wadhwani Foundation", c: "#0EA5A5" },
   ];
   return (
     <Section id="about" title="About me">
@@ -698,7 +700,7 @@ function Experience() {
           return (
             <motion.div key={e.role} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} className="relative mb-6">
               <motion.span initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ type: "spring", delay: 0.15 }}
-                style={{ left: -41, boxShadow: "0 0 16px #D9622B" }} className="absolute top-6 h-4 w-4 rounded-full bg-orange-500" />
+                style={{ left: -41, boxShadow: "0 0 16px #0B87A8" }} className="absolute top-6 h-4 w-4 rounded-full bg-orange-500" />
               <div className={`${glass} rounded-2xl transition-colors hover:border-red-500/50`}>
                 <button onClick={() => setOpen(isOpen ? -1 : i)} aria-expanded={isOpen} className="w-full p-5 text-left">
                   <div className="flex items-start justify-between gap-3">
@@ -707,7 +709,7 @@ function Experience() {
                       <p className="text-sm text-zinc-400">{e.org} · {e.when}</p>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span style={{ background: "rgba(217,98,43,.15)", boxShadow: "0 0 14px rgba(217,98,43,.35)" }} className="rounded-full px-2.5 py-1 text-xs text-orange-300">
+                      <span style={{ background: "rgba(11,135,168,.15)", boxShadow: "0 0 14px rgba(11,135,168,.35)" }} className="rounded-full px-2.5 py-1 text-xs text-orange-300">
                         <Trophy size={12} className="mr-1 inline" />{e.badge}
                       </span>
                       <motion.span animate={{ rotate: isOpen ? 180 : 0 }}><ChevronDown size={18} className="text-zinc-400" /></motion.span>
@@ -900,10 +902,10 @@ function Lamp({ delay }) {
     <div aria-hidden className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2" style={{ width: 280, height: 92 }}>
       <div className="absolute bottom-0 left-1/2 w-1 -translate-x-1/2 rounded-full bg-zinc-600" style={{ height: 92 }} />
       <motion.div className="absolute left-1/2 -translate-x-1/2"
-        style={{ top: 0, width: 280, height: 190, clipPath: "polygon(43% 0, 57% 0, 100% 100%, 0 100%)", background: "linear-gradient(to bottom, rgba(255,184,140,.42), transparent)" }}
+        style={{ top: 0, width: 280, height: 190, clipPath: "polygon(43% 0, 57% 0, 100% 100%, 0 100%)", background: "linear-gradient(to bottom, rgba(190,235,255,.40), transparent)" }}
         animate={reduce ? {} : { opacity: [0.85, 1, 0.78, 1, 0.9] }} transition={{ duration: 4 + delay, repeat: Infinity }} />
       <span className="absolute left-1/2 top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{ background: "#FFE6D3", boxShadow: "0 0 18px 8px rgba(255,170,120,.65)" }} />
+        style={{ background: "#EAFBFF", boxShadow: "0 0 18px 8px rgba(150,225,255,.65)" }} />
     </div>
   );
 }
@@ -989,7 +991,6 @@ function Roller({ onOpen, paused }) {
     if (a < 25 || a > 335) onOpen(PROJECTS[i]); else focus(i);
   };
 
-  const dash = useTransform(rot, (v) => `${-v * 1.4}px`);
   const arrow = "flex h-10 w-10 items-center justify-center rounded-full border border-zinc-700 text-red-400 hover:border-red-500/60";
 
   return (
@@ -1010,13 +1011,7 @@ function Roller({ onOpen, paused }) {
         ))}
       </motion.div>
 
-      <svg aria-hidden viewBox="0 0 800 140" className="relative mx-auto -mt-16 block w-full" style={{ maxWidth: 2 * Rx + W + 40 }}>
-        <ellipse cx="400" cy="70" rx="380" ry="48" fill="none" strokeWidth="30" style={{ stroke: "var(--color-zinc-800)" }} />
-        <motion.ellipse cx="400" cy="70" rx="380" ry="48" fill="none" strokeWidth="2.5" strokeDasharray="16 16"
-          style={{ stroke: "var(--color-red-400)", strokeDashoffset: dash }} />
-      </svg>
-
-      <div className="mt-6 flex items-center justify-center gap-4">
+      <div className="mt-12 flex items-center justify-center gap-4">
         <button aria-label="Previous project" onClick={() => focus((cur - 1 + n) % n)} className={arrow}><ChevronLeft size={18} /></button>
         <div className="flex gap-2">
           {PROJECTS.map((p, i) => (
@@ -1066,7 +1061,7 @@ function Bridge({ onOpen }) {
       </div>
 
       <div aria-hidden className="relative mt-4 h-3 overflow-hidden rounded-full bg-zinc-300">
-        <div className="absolute inset-x-0 top-1/2 h-px" style={{ backgroundImage: "repeating-linear-gradient(90deg, #FFF3EA 0 14px, transparent 14px 28px)" }} />
+        <div className="absolute inset-x-0 top-1/2 h-px" style={{ backgroundImage: "repeating-linear-gradient(90deg, #EEEBE7 0 14px, transparent 14px 28px)" }} />
       </div>
     </div>
   );
@@ -1132,7 +1127,7 @@ function Cert({ c, onOpen }) {
       onKeyDown={clickable ? (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), act()) : undefined}
       className={`${glass} group relative overflow-hidden rounded-2xl p-5 ${clickable ? "cursor-pointer" : ""}`}>
       <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: "radial-gradient(220px circle at var(--x) var(--y), rgba(232,116,59,.28), transparent 70%)" }} />
+        style={{ background: "radial-gradient(220px circle at var(--x) var(--y), rgba(8,145,178,.28), transparent 70%)" }} />
       <Icon className="relative text-orange-400" />
       <h3 className="relative mt-3 font-semibold text-zinc-100">{c.t}</h3>
       <p className="relative mt-1 text-sm text-zinc-400">{c.d}</p>
