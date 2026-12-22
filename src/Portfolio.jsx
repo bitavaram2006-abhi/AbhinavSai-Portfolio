@@ -135,6 +135,12 @@ const PROJECTS = [
     { label: "System architecture", src: "/projects/clearvision/architecture.png" },
   ],
   prototype: "/projects/clearvision/prototype/index.html" },
+  { t: "Carrom Verse", sub: "Game Development", event: "Group project", color: "#150ef6",
+    live: "https://carrom-verse.vercel.app/",
+    desc : "A Single-Player Carrom Built with Different AI Agents",
+    stack: ["Antigravity AI", "node.js", "CSS", "HTML", "JavaScript"],
+    points: ["Single-player carrom game", "Built with different AI agents", "Implemented using node.js, CSS, HTML, and JavaScript"]
+  },
 ];
 
 const CERTS = [
