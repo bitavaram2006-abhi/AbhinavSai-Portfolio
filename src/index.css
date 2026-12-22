@@ -11,57 +11,56 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 :root {
   color-scheme: dark;
   --bg: #0b0c0e;
-  --fg: #f1e9e3;
-  --bloom-1: rgba(232,116,59,.30);
-  --bloom-2: rgba(255,170,120,.18);
-  --bloom-3: rgba(217,98,43,.20);
+  --fg: #eef2f4;
+  --bloom-1: rgba(34,211,238,.28);
+  --bloom-2: rgba(34,211,238,.20);
+  --bloom-3: rgba(20,184,166,.18);
   --vignette: rgba(0,0,0,.75);
   --lines: rgba(255,255,255,.02);
   --vein: rgba(255,255,255,.035);
   --sheen: rgba(255,255,255,.04);
-  --name-a: #f4ece6; --name-b: #FFB88C; --name-c: #E8743B;
+  --name-a: #ffffff; --name-b: #7DE3F4; --name-c: #22C7E8;
 
-  --color-red-400: #FFB88C;
-  --color-red-500: #FF9F70;
-  --color-red-600: #FF9A66;
-  --color-orange-300: #FFD2B0;
-  --color-orange-400: #FFBF94;
-  --color-orange-500: #FFA878;
-  --color-rose-500: #FF8A6B;
+  --color-red-400: #7DE3F4;
+  --color-red-500: #38D3EE;
+  --color-red-600: #22C7E8;
+  --color-orange-300: #A5F3FC;
+  --color-orange-400: #67E8F9;
+  --color-orange-500: #2BD4E8;
+  --color-rose-500: #5EEAD4;
 }
 
-/* ---------- LIGHT: cream + peach ---------- */
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #EEEBE7;
-  --fg: #1f1611;
-  --bloom-1: rgba(255,160,110,.40);
-  --bloom-2: rgba(255,190,150,.35);
-  --bloom-3: rgba(255,140,90,.25);
+  --fg: #14171a;
+  --bloom-1: rgba(8,145,178,.25);
+  --bloom-2: rgba(8,145,178,.20);
+  --bloom-3: rgba(13,148,136,.18);
   --vignette: rgba(110,100,90,.18);
-  --lines: rgba(120,60,20,.03);
+  --lines: rgba(60,50,40,.03);
   --vein: rgba(60,50,40,.07);
   --sheen: rgba(255,255,255,.55);
-  --name-a: #1f1611; --name-b: #C2551F; --name-c: #E8743B;
+  --name-a: #14171a; --name-b: #0E7490; --name-c: #0891B2;
 
-  --color-white: #1f1611;
-  --color-zinc-100: #1f1611;
-  --color-zinc-200: #2b1f18;
-  --color-zinc-300: #43342b;
-  --color-zinc-400: #6b5a4e;
-  --color-zinc-500: #85746a;
-  --color-zinc-600: #9a887c;
+  --color-white: #14171a;
+  --color-zinc-100: #14171a;
+  --color-zinc-200: #1f2328;
+  --color-zinc-300: #3a4047;
+  --color-zinc-400: #5f666e;
+  --color-zinc-500: #7a8189;
+  --color-zinc-600: #939aa2;
   --color-zinc-700: #cfcac3;
   --color-zinc-800: #e2ded8;
   --color-zinc-900: #efece8;
   --color-zinc-950: #faf9f7;
 
-  --color-red-400: #B4531F;
-  --color-red-500: #E8743B;
-  --color-red-600: #FF9A66;
-  --color-orange-300: #9A4A1B;
-  --color-orange-400: #C2571F;
-  --color-orange-500: #F0803F;
-  --color-rose-500: #F07C5B;
+  --color-red-400: #0E7490;
+  --color-red-500: #0891B2;
+  --color-red-600: #3DD6EE;
+  --color-orange-300: #155E75;
+  --color-orange-400: #0E7490;
+  --color-orange-500: #0891B2;
+  --color-rose-500: #0D9488;
   --color-emerald-400: #0E8A5F;
 }:focus-visible { outline: 2px solid var(--color-red-500); outline-offset: 3px; }
