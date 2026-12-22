@@ -238,19 +238,20 @@ function ThemeToggle() {
 
 function CursorGlow() {
   const reduce = useReducedMotion();
+  const SIZE = 80;   // glow width and height in pixels (it was 440)
   const x = useMotionValue(-500), y = useMotionValue(-500);
-  const sx = useSpring(x, { stiffness: 110, damping: 22 });
-  const sy = useSpring(y, { stiffness: 110, damping: 22 });
+  const sx = useSpring(x, { stiffness: 140, damping: 24 });
+  const sy = useSpring(y, { stiffness: 140, damping: 24 });
   useEffect(() => {
     if (reduce || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const m = (e) => { x.set(e.clientX - 220); y.set(e.clientY - 220); };
+    const m = (e) => { x.set(e.clientX - SIZE / 2); y.set(e.clientY - SIZE / 2); };
     window.addEventListener("pointermove", m);
     return () => window.removeEventListener("pointermove", m);
   }, [reduce]);
   if (reduce) return null;
   return (
     <motion.div aria-hidden className="pointer-events-none fixed left-0 top-0 z-0 rounded-full"
-      style={{ x: sx, y: sy, width: 440, height: 440, background: "radial-gradient(circle, var(--bloom-2), transparent 65%)" }} />
+      style={{ x: sx, y: sy, width: SIZE, height: SIZE, background: "radial-gradient(circle, var(--bloom-2), transparent 70%)" }} />
   );
 }
 
@@ -386,23 +387,129 @@ function HeroName() {
   );
 }
 
+const GLYPHS = "01<>/\\{}[]()+*=-_~^#@$%&?!;:|";
+
+function AsciiField() {
+  const reduce = useReducedMotion();
+  const wrap = useRef(null);
+  const cvs = useRef(null);
+  const inView = useInView(wrap);
+  const ptr = useRef({ cx: 0, cy: 0, hover: false });
+
+  useEffect(() => {
+    const move = (e) => { ptr.current.cx = e.clientX; ptr.current.cy = e.clientY; ptr.current.hover = true; };
+    const off = () => { ptr.current.hover = false; };
+    const up = (e) => { if (e.pointerType === "touch") off(); };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    document.documentElement.addEventListener("mouseleave", off);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      document.documentElement.removeEventListener("mouseleave", off);
+    };
+  }, []);
+
+  useEffect(() => {
+    const canvas = cvs.current, box = wrap.current;
+    if (!canvas || !box || !inView) return;
+    const ctx = canvas.getContext("2d");
+    const R = 90;      // radius of the bulge (pixels)
+    const PUSH = 10;    // how far symbols are pushed outward
+    const MAG = 0.5;    // how much symbols grow near the cursor
+    let w = 0, h = 0, cols = 0, rows = 0, cell = 28, dpr = 1, chars = new Uint8Array(0);
+    const m = { x: 0, y: 0, p: 0 };
+    const rnd = () => (Math.random() * GLYPHS.length) | 0;
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = box.clientWidth; h = box.clientHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      cell = w < 640 ? 14 : 18;                   // spacing between symbols
+      cols = Math.ceil(w / cell) + 1; rows = Math.ceil(h / cell) + 1;
+      chars = Uint8Array.from({ length: cols * rows }, rnd);
+    };
+
+    const draw = (dt, now, still) => {
+      const rect = box.getBoundingClientRect();
+      const tx = ptr.current.cx - rect.left, ty = ptr.current.cy - rect.top;
+      const inside = !still && ptr.current.hover && tx >= 0 && ty >= 0 && tx <= w && ty <= h;
+      if (inside) {
+        if (m.p < 0.02) { m.x = tx; m.y = ty; }
+        const k = 1 - Math.exp(-dt * 16);
+        m.x += (tx - m.x) * k; m.y += (ty - m.y) * k;
+      }
+      m.p += ((inside ? 1 : 0) - m.p) * (1 - Math.exp(-dt * 8));
+
+      const light = document.documentElement.dataset.theme === "light";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = light ? "#1f1611" : "#ffffff";
+      ctx.shadowColor = light ? "rgba(232,116,59,.9)" : "rgba(255,255,255,.95)";
+      ctx.shadowBlur = 0;
+      ctx.font = `${cell * 0.62}px ui-monospace, Menlo, Consolas, monospace`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+
+      if (!still) for (let i = 0, n = Math.ceil(chars.length * 0.012); i < n; i++) chars[(Math.random() * chars.length) | 0] = rnd();
+
+      let glowing = false;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const idx = r * cols + c;
+          let x = c * cell + cell / 2, y = r * cell + cell / 2;
+          let a = still ? 0.2 : 0.14 + 0.07 * Math.sin(now / 900 + c * 0.5 + r * 0.7);
+          let s = 1, neon = a > 0.209;
+          const dx = x - m.x, dy = y - m.y;
+          if (m.p > 0.01 && dx * dx + dy * dy < R * R) {
+            const d = Math.sqrt(dx * dx + dy * dy) || 1;
+            const t = 1 - d / R, f = t * t * (3 - 2 * t) * m.p;
+            x += (dx / d) * f * PUSH; y += (dy / d) * f * PUSH;
+            s = 1 + f * MAG; a = Math.min(1, a + f); neon = neon || f > 0.15;
+            if (f > 0.2 && Math.random() < 0.08) chars[idx] = rnd();
+          }
+          if (neon !== glowing) { ctx.shadowBlur = neon ? 7 * dpr : 0; glowing = neon; }
+          ctx.globalAlpha = a;
+          if (s === 1) ctx.fillText(GLYPHS[chars[idx]], x, y);
+          else {
+            ctx.setTransform(dpr * s, 0, 0, dpr * s, x * dpr, y * dpr);
+            ctx.fillText(GLYPHS[chars[idx]], 0, 0);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    resize();
+    const ro = new ResizeObserver(() => { resize(); if (reduce) draw(0, 0, true); });
+    ro.observe(box);
+    if (reduce) { draw(0, 0, true); return () => ro.disconnect(); }
+
+    let raf, last = performance.now();
+    const loop = (now) => {
+      raf = requestAnimationFrame(loop);
+      if (now - last < 32) return;               // about 30 frames per second
+      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      draw(dt, now, false);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+  }, [inView, reduce]);
+
+  return (
+    <div ref={wrap} aria-hidden className="pointer-events-none absolute inset-0"
+      style={{ WebkitMaskImage: "linear-gradient(to bottom, #000 55%, transparent)", maskImage: "linear-gradient(to bottom, #000 55%, transparent)" }}>
+      <canvas ref={cvs} style={{ width: "100%", height: "100%" }} />
+    </div>
+  );
+}
+
 function Hero() {
   const reduce = useReducedMotion();
-  const dots = useMemo(() => Array.from({ length: 12 }, (_, i) => ({
-    x: (i * 37) % 100, y: (i * 53) % 100, size: 2 + (i % 4), dur: 6 + (i % 7),
-    c: ["#E8743B", "#D9622B", "#F08A5D"][i % 3],
-  })), []);
   return (
     <section id="home" className="relative flex min-h-screen items-center overflow-hidden pt-16">
       <div aria-hidden className="absolute inset-0">
-        {[["-top-20 -left-20", "#E8743B", 0], ["top-1/3 -right-24", "#F08A5D", 2], ["-bottom-24 left-1/3", "#D9622B", 4]].map(([pos, c, d], i) => (
-          <motion.div key={i} className={`absolute h-96 w-96 rounded-full ${pos}`} style={{ background: `radial-gradient(circle, ${c}, transparent 70%)`, opacity: 0.5 }}
-            animate={reduce ? {} : { scale: [1, 1.25, 1], x: [0, 30, 0] }} transition={{ duration: 10, repeat: Infinity, delay: d }} />
-        ))}
-        {!reduce && dots.map((d, i) => (
-          <motion.span key={i} className="absolute rounded-full" style={{ left: `${d.x}%`, top: `${d.y}%`, width: d.size, height: d.size, background: d.c }}
-            animate={{ y: [0, -40, 0], opacity: [0.2, 0.9, 0.2] }} transition={{ duration: d.dur, repeat: Infinity, delay: i * 0.2 }} />
-        ))}
+        <AsciiField />
       </div>
 
       <div className="relative mx-auto max-w-6xl px-5 py-16">
@@ -1156,21 +1263,16 @@ if (!res.ok) { setStatus("idle"); return; }
 }
 
 function Blooms() {
-  const reduce = useReducedMotion();
-  const b = [
-    { pos: "-top-40 left-1/4", c: "var(--bloom-1)", s: 640, d: 0 },
-    { pos: "top-1/2 -right-40", c: "var(--bloom-2)", s: 560, d: 3 },
-    { pos: "-bottom-48 -left-32", c: "var(--bloom-3)", s: 600, d: 6 },
-  ];
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      <div className="absolute inset-0" style={{ backgroundImage: "repeating-linear-gradient(90deg, var(--lines) 0 1px, transparent 1px 4px)" }} />
-      {b.map((x, i) => (
-        <motion.div key={i} className={`absolute rounded-full ${x.pos}`}
-          style={{ width: x.s, height: x.s, background: `radial-gradient(circle, ${x.c}, transparent 65%)` }}
-          animate={reduce ? {} : { opacity: [0.5, 1, 0.5]}} transition={{ duration: 9, repeat: Infinity, delay: x.d }} />
-      ))}
-      <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 40%, var(--vignette))" }} />
+      <div className="absolute inset-0" style={{ backgroundImage: [
+        "linear-gradient(160deg, var(--sheen), transparent 45%)",
+        "linear-gradient(118deg, transparent 36%, var(--vein) 37%, transparent 38.5%)",
+        "linear-gradient(118deg, transparent 61%, var(--vein) 62%, transparent 63%)",
+        "linear-gradient(64deg, transparent 18%, var(--vein) 19%, transparent 20.5%)",
+        "linear-gradient(64deg, transparent 77%, var(--vein) 78%, transparent 79%)",
+      ].join(",") }} />
+      <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 45%, var(--vignette))" }} />
     </div>
   );
 }
