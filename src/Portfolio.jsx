@@ -73,7 +73,7 @@ const s = (cat, list) => list.map(([n, note]) => ({ cat, n, note }));
 const SKILLS = [
   ...s("mobile", [["Java"], ["Python"], ["C++", "100% Sanfoundry Genius Grade"], ["C", "88% Grade A"], ["JavaScript"], ["SQL"], ["HTML5"], ["CSS3"]]),
   ...s("web", [["Android SDK"], ["Django"], ["OpenAI API"], ["Hugging Face Transformers"], ["PyQt (GUI)"], ["Bootstrap"], ["jQuery"], ["TensorFlow"], ["OpenCV"], ["Vite"], ["Tailwind CSS v4"], ["Recharts"], ["Leaflet"], ["Firebase"],["Flask"],["REST APIs"],["JSON"],["XML"],["Gemini"]]),
-  ...s("cloud", [["AWS Cloud Foundations", "AWS Academy"], ["AWS Machine Learning Foundations", "AWS Academy"], ["MongoDB Administration", "TechA, Infosys Certified"], ["MySQL"], ["SQLite"]]),
+  ...s("cloud", [["AWS Cloud Foundations", "AWS Academy"], ["ZScalar Cloud Security", "ZScalar"], ["AWS Machine Learning Foundations", "AWS Academy"], ["MongoDB Administration", "TechA, Infosys Certified"], ["MySQL"], ["SQLite"]]),
   ...s("tools", [["Git"], ["GitHub"], ["Microsoft Power BI"], ["Unity Engine"], ["Figma"], ["Visual Studio Code"]],),
 ];
 const CAT_COLOR = { mobile: "#E8743B", web: "#F08A5D", cloud: "#D9622B", tools: "#A1A1AA" };
